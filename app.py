@@ -38,7 +38,8 @@ def add():
             'id': new_id,
             'author': request.form.get('author'),
             'title': request.form.get('title'),
-            'content': request.form.get('content')
+            'content': request.form.get('content'),
+            'likes': 0
         }
 
         blog_posts.append(new_post)
@@ -47,6 +48,17 @@ def add():
         return redirect(url_for('index'))
 
     return render_template('add.html')
+
+
+@app.route('/like/<int:post_id>')
+def like(post_id):
+    blog_posts = load_posts()
+    for post in blog_posts:
+        if post['id'] == post_id:
+            post['likes'] = post.get('likes', 0) + 1
+            break
+    save_posts(blog_posts)
+    return redirect(url_for('index'))
 
 
 @app.route('/delete/<int:post_id>')
